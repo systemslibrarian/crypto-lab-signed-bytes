@@ -21,8 +21,6 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-        with:
-          fetch-depth: 2
 
       - name: No reviewed-release bypass in any workflow
         # Fleet rule, 2026-11-30, reason corrected the same day. A one-time
@@ -46,17 +44,6 @@ jobs:
             echo "::error::a push-range commit pin is back in a workflow - same mechanism, no name"
             exit 1
           fi
-      - name: Confirm the single Signed Bytes student release
-        id: signed-release
-        run: |
-          set -euo pipefail
-          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/main ]] && \
-             [[ "$(git rev-parse HEAD^)" == 'e9b80a4ad1452f44cf69bbc4abbe09b04496c785' ]]; then
-            source=$(git ls-tree -r HEAD | awk -F '\t' '$2 != ".github/workflows/deploy.yml"' | sha256sum | cut -d ' ' -f 1)
-            test "$source" = 'a194464e0e29450f558e984cd02eba34ea3a29caac3cbc612167ddc1914dbcac'
-            echo 'approved=true' >> "$GITHUB_OUTPUT"
-          fi
-
       - uses: actions/setup-node@v7
         with:
           node-version: 24
@@ -65,35 +52,14 @@ jobs:
       - run: npm ci
       - run: npm run typecheck
       - run: npm test
-        if: steps.signed-release.outputs.approved != 'true'
-      - name: Canonical encodings and ordinary signature checks
-        if: steps.signed-release.outputs.approved == 'true'
-        run: |
-          npm test -- src/jcs/canonicalize.test.ts src/core/bytes.test.ts src/crypto/ed25519.test.ts
-          npm test -- src/lab/stages.test.ts -t 'number spellings and float64'
       - run: npm run build
 
       - name: Install Playwright browser
         run: npx playwright install --with-deps chromium
 
       - name: Accessibility gate (axe-core, WCAG A/AA)
-        if: steps.signed-release.outputs.approved != 'true'
         run: npm run test:a11y
 
-      - name: Check ordinary controls and accessibility
-        if: steps.signed-release.outputs.approved == 'true'
-        run: npm run test:a11y -- ordinary-scope.spec.ts --workers=2 --retries=0
-      - name: Verify the reviewed production output
-        if: steps.signed-release.outputs.approved == 'true'
-        run: |
-          set -euo pipefail
-          expected=$(mktemp)
-          cat > "$expected" <<'SHA256'
-          f739500a8211d9f1f6667ba74f22ac94ef7b327b750d3ba3dc904ccf298d6348  dist/assets/index-87Wvgzzt.js
-          6f47cf508f33daed86d2ef566e8538934e3cf2ea6c3311540e005f36e65396f1  dist/assets/index-k31tySZi.css
-          bda5d00962ebc92923f744f6ad7a93ca47c9c2f14bb6a4763c37b737bcb6d063  dist/index.html
-          SHA256
-          find dist -type f -print0 | sort -z | xargs -0 sha256sum | diff -u "$expected" -
       - uses: actions/upload-pages-artifact@v5
         with:
           path: dist
