@@ -41,7 +41,7 @@ export function mountStageNumbers(root: HTMLElement, ctx: LabCtx): void {
     } catch (e) {
       cells = [
         h('td', {}, h('code', {}, form)),
-        h('td', { colspan: '4' }, `not a JSON number (${(e as Error).message}) — nothing signed, fails closed`),
+        h('td', { colspan: '4' }, `input is not a supported finite JSON number (${(e as Error).message}) — nothing signed, fails closed`),
       ]
     }
     return h('tr', {}, ...cells)
@@ -65,7 +65,7 @@ export function mountStageNumbers(root: HTMLElement, ctx: LabCtx): void {
             h(
               'tr',
               {},
-              h('th', { scope: 'col' }, 'Producer signs'),
+              h('th', { scope: 'col' }, 'Input spelling'),
               h('th', { scope: 'col' }, 'After one parse/re-serialize hop'),
               h('th', { scope: 'col' }, 'Byte spelling'),
               h('th', { scope: 'col' }, 'Signature (Ed25519)'),
@@ -79,8 +79,8 @@ export function mountStageNumbers(root: HTMLElement, ctx: LabCtx): void {
         'p',
         { class: 'verdict-note' },
         jcs
-          ? 'With JCS on, every row verifies: both ends sign the canonical spelling, so the signature binds the number VALUE as float64 recovers it, not the spelling. What was given up — the 1.0000000000000001 vs 1 distinction — was already invisible to every float64 parser; canonicalization just stops the signature fighting that loss.'
-          : 'Every spelling of the same float64 is a different byte string, and only the one that survives the round-trip verbatim ("1") keeps its signature. Each rejection is fail-closed friction, not a security save — the application-recovered VALUE is identical in every row.',
+          ? 'The four supplied spellings all parse to 1. With JCS on, the signer and verifier use the same canonical spelling for each valid number. A custom input has its own parsed value and result. Unsupported inputs stop before signing.'
+          : 'The four supplied spellings all parse to 1, and only "1" survives the gateway unchanged. A custom input has its own parsed value, spelling and verification result. Unsupported inputs stop before signing.',
       ),
     )
   }
@@ -107,7 +107,7 @@ export function mountStageNumbers(root: HTMLElement, ctx: LabCtx): void {
       h(
         'p',
         {},
-        'RFC 8785 serializes numbers with ECMAScript Number::toString — the shortest decimal string that round-trips to the same IEEE-754 double (Appendix B of the RFC is a table of these; this demo passes all 24 as known-answer tests, plus the NaN/Infinity rejections). Distinct doubles always stay distinct: ',
+        'RFC 8785 serializes numbers with ECMAScript Number::toString — the shortest decimal string that round-trips to the same IEEE-754 double (Appendix B of the RFC is a table of these; this demo passes all 24 as known-answer tests, plus the NaN/Infinity rejections). Different finite binary64 values have different canonical spellings except for signed zero: both +0 and −0 serialize as 0. For example, ',
         h('code', {}, '1e+23'),
         ' and ',
         h('code', {}, '1.0000000000000001e+23'),

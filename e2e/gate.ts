@@ -814,7 +814,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   await page.fill('#num-custom', 'not-a-number')
   await page.click('#stage-4 button')
-  await expect(page.locator('#stage-4 td[colspan="4"]')).toContainText('not a JSON number')
+  await expect(page.locator('#stage-4 td[colspan="4"]')).toContainText('not a supported finite JSON number')
   await scanAt('Stage 4 rejected a non-numeric spelling, fails closed')
 
   // ── Stage 5: every tap on the slider, then the mutations ────────────────

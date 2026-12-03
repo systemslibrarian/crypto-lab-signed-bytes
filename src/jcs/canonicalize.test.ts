@@ -144,6 +144,21 @@ describe('JCS input discipline (I-JSON, RFC 7493)', () => {
     expect(() => canonicalizeText(JSON.stringify({ [value]: 1 }))).toThrow(/surrogate/i);
   });
 
+  it.each([0xfdd0, 0xfdef, 0xfffe, 0xffff, 0x1fffe, 0x10ffff])(
+    'rejects I-JSON noncharacter %i in property names and string values',
+    (point) => {
+      const value = String.fromCodePoint(point)
+      expect(() => canonicalize({ nested: [value] })).toThrow(/noncharacter/i)
+      expect(() => canonicalize({ [value]: 1 })).toThrow(/noncharacter/i)
+    },
+  )
+
+  it('rejects escaped noncharacters and preserves adjacent permitted code points', () => {
+    expect(() => canonicalizeText('{"label":"\\uFFFF"}')).toThrow(/noncharacter/i)
+    const text = String.fromCodePoint(0xfdcf, 0xfdf0, 0xfffd, 0x1fffd)
+    expect(canonicalizeText(JSON.stringify({ label: text }))).toBe(JSON.stringify({ label: text }))
+  })
+
   it('preserves valid surrogate pairs, NFC/NFD distinctions and special JSON member names', () => {
     expect(canonicalizeText('"\\ud834\\udd1e\\ud83d\\ude00"')).toBe('"\ud834\udd1e\ud83d\ude00"');
     expect(canonicalizeText('{"__proto__":{"n":1},"x":2}')).toBe('{"__proto__":{"n":1},"x":2}');

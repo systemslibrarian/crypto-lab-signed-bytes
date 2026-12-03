@@ -141,7 +141,17 @@ describe('Stage 4 — number spellings and float64 round-trip', () => {
     },
   )
 
-  it('JCS is honest about what it cannot restore: distinct float64s stay distinct', () => {
+  it.each(['false', 'null', '"1"', '[]', '1e400'])('rejects unsupported number input %s in both modes', (input) => {
+    expect(() => runNumberForm(input, kp, false)).toThrow(/finite binary64/)
+    expect(() => runNumberForm(input, kp, true)).toThrow(/finite binary64/)
+  })
+
+  it('canonicalizes negative zero to 0 and verifies only in canonical mode', () => {
+    expect(runNumberForm('-0', kp, false)).toMatchObject({ roundTripped: '0', sigValid: false })
+    expect(runNumberForm('-0', kp, true)).toMatchObject({ roundTripped: '0', sigValid: true })
+  })
+
+  it('JCS is honest about what it cannot restore: the two nearby nonzero examples remain distinct', () => {
     // 1e+23 and 1.0000000000000001e+23 are DIFFERENT doubles (RFC 8785 App. B)
     expect(Number('1e+23')).not.toBe(Number('1.0000000000000001e+23'))
   })

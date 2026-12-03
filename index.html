@@ -290,8 +290,7 @@
         <input type="checkbox" id="jcs-toggle" />
         <div>
           <label for="jcs-toggle"
-            ><strong>Canonicalize with JCS (RFC 8785)</strong> before signing and before verifying — applies to every
-            stage below and re-runs it live.</label
+            ><strong>Canonicalize with JCS (RFC 8785)</strong> before signing and verifying in the sandbox and Stages 1–4. Stage 5 has its own signature boundary slider.</label
           >
           <p class="dim" style="margin: 0.2rem 0 0; font-size: 0.85rem">
             JCS rewrites a JSON document into one fixed spelling: sorted keys, shortest-round-trip numbers, minimal
@@ -341,7 +340,7 @@
         <p>
           JSON's grammar distinguishes <code>1</code>, <code>1.0</code>, <code>1e0</code>, and even
           <code>1.0000000000000001</code> — but a float64 parser recovers exactly the same number from all four. Any
-          hop that parses and re-serializes silently rewrites the spelling, and the signature notices.
+          hop that parses and re-serializes can rewrite a spelling, and a signature over the original bytes detects the change.
         </p>
         <div data-mount="stage-numbers"></div>
       </section>
@@ -363,8 +362,7 @@
         <p class="section-kicker">The tally</p>
         <h2 id="scoreboard-h">What JCS fixes — and what it cannot</h2>
         <p>
-          This table is computed live by re-running every stage above with canonicalization on (nothing here is
-          asserted by hand).
+          This table compares the four supplied exercises in Stages 1–4 with JCS off and on.
         </p>
         <div data-mount="scoreboard"></div>
       </section>
@@ -372,6 +370,11 @@
       <section id="scope" aria-labelledby="scope-h">
         <p class="section-kicker">Honest scope</p>
         <h2 id="scope-h">What this lab isn't</h2>
+        <p>
+          W3C's <a href="https://www.w3.org/TR/vc-di-eddsa/#transformation-eddsa-jcs-2022">eddsa-jcs-2022</a>
+          cryptosuite applies RFC 8785 to the unsecured document before the proof-hashing step.
+          This exhibit demonstrates the byte transformation in isolation.
+        </p>
         <ul>
           <li>
             <strong>Not a JSON parser conformance suite</strong> — two duplicate-key policies are implemented because

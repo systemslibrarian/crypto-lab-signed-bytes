@@ -50,7 +50,7 @@ export function mountScoreboard(root: HTMLElement, ctx: LabCtx): void {
         without: describe(numOff.sigValid, numOff.verdict),
         withJcs: describe(numOn.sigValid, numOn.verdict),
         fixed: numOn.sigValid && numOn.verdict === 'ok' ? 'yes' : 'no',
-        why: 'JCS fixes it: one canonical spelling per float64 value.',
+        why: 'JCS fixes this example: both spellings parse to 1 and serialize to the same bytes.',
       },
       {
         failure: 'Unicode NFC/NFD divergence',

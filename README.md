@@ -15,11 +15,11 @@ Everything cryptographic is real and runs in the browser; keys are generated per
 3. **Stage 1: key order** — sign `{"a":1,"b":2}`, verify `{"b":2,"a":1}`; watch it fail closed, then watch JCS repair it.
 4. **Stage 2: Unicode** — precomposed é (U+00E9) vs e + combining acute (U+0301): identical rendering, different bytes, code-point strips, three modes (no normalization / NFC before signing repairs it / normalization *after* signing breaks a genuine signature). JCS explicitly does **not** fix this — RFC 8785 never alters code points.
 5. **Stage 3: duplicate keys (the centerpiece)** — craft `{"role":"user","role":"admin"}`; the signature over the exact bytes stays valid throughout, the verifier's first-wins parser authorizes `"user"`, the application's last-wins parser acts on `"admin"`: valid signature, red ALARM. With JCS the document is *rejected at parse time* (I-JSON) — canonicalization refuses the ambiguity rather than resolving it.
-6. **Stage 4: number spellings** — `1`, `1.0`, `1e0`, `1.0000000000000001` (plus your own): every spelling is a different byte string, every one parses to exactly the same float64, and only the round-trip-stable spelling keeps its signature. Expert notes cover what JCS numbers do and don't preserve.
+6. **Stage 4: number spellings** — `1`, `1.0`, `1e0`, `1.0000000000000001` (plus your own): the four supplied spellings are distinct byte strings for the same binary64 value, and only the original spelling `1` survives the default byte round trip. Custom rows have their own parsed value and verdict. Expert notes cover what JCS numbers do and don't preserve.
 7. **Stage 5: the signature boundary** — a drawn receive pipeline (wire bytes → parse → NFC normalize → JCS serialize) with a draggable slider that moves the signature tap between its four stages. Flip on in-transit re-encodings and watch the real verifier's tolerance grow monotonically as the boundary moves — then read the full 4×4 tolerance matrix, every cell of which is a live sign/verify run. What the signature no longer notices is attacker-writable without detection; what it still notices breaks for every honest middlebox too.
 8. **The tally** — a scoreboard computed by actually re-running every stage with JCS on: it fixes key order and number form; it does not fix Unicode composition; it refuses duplicate keys instead of canonicalizing them.
 
-A global **JCS toggle** re-runs every stage live with RFC 8785 canonicalization applied before signing and before verifying.
+The **JCS toggle** applies RFC 8785 before signing and verifying in the sandbox and Stages 1–4. The Stage 5 slider chooses its boundary independently. The tally runs both settings for the supplied Stages 1–4 examples.
 
 ## When to Use It
 
@@ -40,12 +40,12 @@ Step through the mechanism, break each stage yourself against the real verifier,
 - **Fail-closed friction (Stages 1, 2, 4)** — any re-encoding between signing and verifying breaks verification: not an integrity failure, but an availability/interop failure that pushes teams toward dangerous "fixes."
 - **Normalization after signing (Stage 2)** — a transport layer that "cleans up" Unicode is indistinguishable from tampering to the verifier. Normalization is only safe as an explicit contract applied on both sides *before* the signature.
 - **Parser differentials (Stage 3)** — the signature can be perfectly valid while the verifier and the application recover different meanings. No cryptographic check catches this; only a parser policy (reject duplicates, parse once) does.
-- **Semantic loss in numbers (Stage 4)** — `1.0000000000000001` and `1` are different JSON texts but the *same* float64; distinctions your protocol cares about can be destroyed before any signature is involved. (Distinct float64s always stay distinct under JCS.)
+- **Semantic loss in numbers (Stage 4)** — `1.0000000000000001` and `1` are different JSON texts but the *same* float64; distinctions your protocol cares about can be destroyed before any signature is involved. JCS gives each distinct finite binary64 value its own canonical spelling, with one exception: both negative and positive zero serialize to `0` (RFC 8785 Appendix B).
 - **Boundary complacency (Stage 5)** — signing a canonical form means whitespace, key order, and number spelling become unauthenticated byte surfaces. Harmless to a JSON application, but any consumer that assigns meaning to raw bytes (content hashes, audit logs, dedup) now disagrees with your verifier.
 
 ## Real-World Usage
 
-- **JCS (RFC 8785)** is used where JSON must be signed in place: JSON Web Proofs work, verifiable credentials (`RsaSignature2018`-era canonicalization debates), and several ledger/attestation formats.
+- **W3C [Data Integrity EdDSA Cryptosuites v1.0 §3.3.3](https://www.w3.org/TR/vc-di-eddsa/#transformation-eddsa-jcs-2022)** specifies `eddsa-jcs-2022`, which canonicalizes the unsecured document with JCS (RFC 8785) before hashing the proof inputs. The lab shows the byte transformation separately from the credential proof protocol.
 - **JWS (RFC 7515)** sidesteps canonicalization by signing base64url-encoded bytes — the payload never gets re-encoded; that design choice is exactly this lab's lesson applied. See the sibling [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) demo.
 - **Deterministic CBOR (RFC 8949 §4.2) / COSE** is the binary-format answer used in WebAuthn attestation and ISO mDL — named here as the alternative, deliberately not implemented.
 - **Duplicate-key parser differentials** recur in real advisories wherever one component validates raw bytes and another re-parses them (OAuth/OIDC payload handling, policy documents, package manifests).
@@ -89,8 +89,8 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
 *"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
 
 
-The JCS serializer rejects lone Unicode surrogates before any signing, including
-nested string values and object property names. Valid surrogate pairs and the
+The JCS path rejects lone Unicode surrogates and Unicode noncharacters before signing, including
+nested string values and object property names (RFC 8785 §3.1 and RFC 7493 §2.1). Valid surrogate pairs and the
 intended NFC/NFD distinction are preserved. The JSON parser and NFC pipeline
 also preserve `__proto__`, `constructor`, and `toString` as ordinary own data
 members, with the same first/last/reject duplicate policies; none silently

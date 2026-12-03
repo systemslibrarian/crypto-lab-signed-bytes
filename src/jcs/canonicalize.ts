@@ -49,6 +49,10 @@ export function serializeString(s: string): string {
     if (point >= 0xd800 && point <= 0xdfff) {
       throw new RangeError('JCS rejects lone Unicode surrogates (RFC 8785 §3.2.2.2)')
     }
+    // RFC 7493 §2.1 excludes the U+FDD0–U+FDEF block and the last two code points of every plane.
+    if ((point >= 0xfdd0 && point <= 0xfdef) || (point & 0xffff) >= 0xfffe) {
+      throw new RangeError(`I-JSON rejects Unicode noncharacter U+${point.toString(16).toUpperCase()} (RFC 7493 §2.1)`)
+    }
     const short = SHORT_ESCAPES[unit]
     if (short !== undefined) {
       out += short

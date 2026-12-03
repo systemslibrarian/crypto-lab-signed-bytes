@@ -19,7 +19,7 @@
 import { utf8Encode } from '../core/bytes'
 import { sign, verify } from '../crypto/ed25519'
 import type { Keypair } from '../crypto/ed25519'
-import { canonicalize, canonicalizeText } from '../jcs/canonicalize'
+import { canonicalize, canonicalizeText, serializeNumber } from '../jcs/canonicalize'
 import { parseJson, type DuplicatePolicy } from '../json/parse'
 
 export type Verdict = 'ok' | 'fail-closed' | 'alarm'
@@ -255,9 +255,13 @@ export interface NumberFormRun extends StageRun {
  * recovered VALUE is identical for all of them (they are the same float64).
  */
 export function runNumberForm(rawForm: string, kp: Keypair, useJcs: boolean): NumberFormRun {
+  const value = parseJson(rawForm, 'reject').value
+  if (typeof value !== 'number' || !Number.isFinite(value)) {
+    throw new RangeError('Enter one JSON number with a finite binary64 value')
+  }
   const doc = `{"amount":${rawForm}}`
-  const roundTrippedDoc = JSON.stringify(JSON.parse(doc))
-  const roundTripped = JSON.stringify(JSON.parse(rawForm))
+  const roundTripped = serializeNumber(value)
+  const roundTrippedDoc = `{"amount":${roundTripped}}`
   if (useJcs) {
     // Both ends canonicalize: the signature is made over the canonical form,
     // and the verifier canonicalizes what the gateway delivered.
