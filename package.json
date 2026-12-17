@@ -14,15 +14,15 @@
     "ci": "npm run typecheck && npm test && npm run build && npm run test:a11y"
   },
   "dependencies": {
-    "@noble/ed25519": "^3.2.0",
+    "@noble/ed25519": "^3.3.0",
     "@noble/hashes": "^2.5.0"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2",
-    "@types/node": "^26.6.11",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
     "typescript": "^5.7.3",
-    "vite": "^8.4.1",
+    "vite": "^8.4.3",
     "vitest": "^5.1.2"
   }
 }
