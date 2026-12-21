@@ -15,6 +15,11 @@ for (const width of [1280, 390, 320]) {
       expect(box!.x).toBeGreaterThanOrEqual(0)
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1)
     }
+    if (width <= 480) {
+      const packet = await page.locator('.mech-packet').boundingBox()
+      const node = await page.locator('.mech-node').first().boundingBox()
+      expect(packet!.x + packet!.width).toBeLessThanOrEqual(node!.x)
+    }
     expect(await page.locator('.mech-packet').evaluate(el => getComputedStyle(el).transitionDuration)).toBe('0s')
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width)
   })

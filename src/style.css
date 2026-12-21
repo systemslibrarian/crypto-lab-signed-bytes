@@ -706,7 +706,7 @@ body {
 @media (max-width: 480px) {
   #app .mech-diagram {
     grid-template-columns: minmax(0, 1fr);
-    padding: 0.9rem 0.95rem 0.9rem 2rem;
+    padding: 0.9rem 0.95rem 0.9rem 3.5rem;
   }
   #app .mech-node:not(:last-of-type)::after {
     content: '↓';
@@ -722,9 +722,9 @@ body {
     transform: translateY(-50%);
     transition: top 0.55s ease;
   }
-  #app .mech-diagram.at-producer .mech-packet { top: 16.66%; }
-  #app .mech-diagram.at-gateway .mech-packet { top: 50%; }
-  #app .mech-diagram.at-verifier .mech-packet { top: 83.33%; }
+  #app .mech-diagram.at-producer .mech-packet { left: 0.35rem; top: 16.66%; }
+  #app .mech-diagram.at-gateway .mech-packet { left: 0.35rem; top: 50%; }
+  #app .mech-diagram.at-verifier .mech-packet { left: 0.35rem; top: 83.33%; }
 }
 @keyframes bytepulse {
   0% {
