@@ -280,12 +280,12 @@ body {
 }
 #app .grid-2 {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.9rem;
 }
 @media (max-width: 640px) {
   #app .grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
@@ -355,12 +355,12 @@ body {
 /* --------------------------------------------------------------- hex diff */
 #app .hexpair {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 0.9rem;
 }
 @media (max-width: 640px) {
   #app .hexpair {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 #app .hexbox {
@@ -622,7 +622,7 @@ body {
 }
 @media (max-width: 640px) {
   #app .pipe-track {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.5rem;
   }
   #app .pipe-node:not(:last-child)::after {
@@ -703,6 +703,29 @@ body {
 #app .mech-diagram.at-verifier .mech-packet {
   left: 83.33%;
 }
+@media (max-width: 480px) {
+  #app .mech-diagram {
+    grid-template-columns: minmax(0, 1fr);
+    padding: 0.9rem 0.95rem 0.9rem 2rem;
+  }
+  #app .mech-node:not(:last-of-type)::after {
+    content: '↓';
+    right: auto;
+    left: 50%;
+    top: auto;
+    bottom: -1.3rem;
+    transform: translateX(-50%);
+  }
+  #app .mech-diagram .mech-packet {
+    left: 0.35rem;
+    bottom: auto;
+    transform: translateY(-50%);
+    transition: top 0.55s ease;
+  }
+  #app .mech-diagram.at-producer .mech-packet { top: 16.66%; }
+  #app .mech-diagram.at-gateway .mech-packet { top: 50%; }
+  #app .mech-diagram.at-verifier .mech-packet { top: 83.33%; }
+}
 @keyframes bytepulse {
   0% {
     transform: scale(1);
@@ -719,7 +742,7 @@ body {
   animation: bytepulse 0.5s ease 1;
 }
 @media (prefers-reduced-motion: reduce) {
-  #app .mech-packet {
+  #app .mech-diagram .mech-packet {
     transition: none;
   }
   #app .pulse-once .hexbox .b.d {
@@ -760,3 +783,20 @@ body {
     min-height: 44px;
   }
 }
+
+#further-reading, #further-reading * { box-sizing: border-box; }
+#further-reading {
+  width: calc(100% - 2rem);
+  max-width: 1100px;
+  margin: 1.5rem auto;
+  padding: 1rem;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--panel);
+  color: var(--text);
+  overflow-wrap: anywhere;
+}
+#further-reading h2 { margin-top: 0; }
+#further-reading ul { padding-left: 1.25rem; }
+#further-reading li + li { margin-top: 0.9rem; }
+#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }

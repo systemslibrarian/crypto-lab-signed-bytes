@@ -1,0 +1,18 @@
+[
+  {
+    "citation": "A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020.",
+    "doi": "10.17487/RFC8785",
+    "catalogId": "CL28532",
+    "checkedUtc": "2026-12-21",
+    "label": "JSON canonicalization",
+    "note": "The JCS specification for turning JSON values into a canonical byte representation."
+  },
+  {
+    "label": "Ed25519 signatures",
+    "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
+    "doi": "10.17487/RFC8032",
+    "catalogId": "CL18623",
+    "checkedUtc": "2026-12-21",
+    "note": "The EdDSA function and encoding reference for the lab’s signatures."
+  }
+]

@@ -99,3 +99,14 @@ NFC normalization, the pipeline rejects the document rather than choosing a
 value. These are serialization/correctness guards, not evidence of an Ed25519
 forgery. Noble Ed25519 v3 uses the synchronous SHA-512 provider and strict
 `zip215: false` verification; RFC 8032 signature bytes remain pinned.
+
+## Further reading
+
+<!-- BEGIN GENERATED FURTHER READING -->
+
+- **JSON canonicalization.** A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. [doi:10.17487/RFC8785](https://doi.org/10.17487/RFC8785). The JCS specification for turning JSON values into a canonical byte representation.
+- **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The EdDSA function and encoding reference for the lab’s signatures.
+
+<!-- END GENERATED FURTHER READING -->
+
+The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.

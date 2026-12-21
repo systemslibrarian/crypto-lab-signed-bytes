@@ -1,0 +1,40 @@
+{
+  "checkedUtc": "2026-12-21T12:48:37.108266+00:00",
+  "scope": "Bibliographic DOI, author and edition checks for defining constructions and secure-implementation standards. No changes to cryptographic algorithms, attack exercises, hardness estimates or existing research claims; rollout acceptance states unchanged.",
+  "records": [
+    {
+      "doi": "10.17487/RFC8785",
+      "crossrefDoi": "10.17487/rfc8785",
+      "title": "JSON Canonicalization Scheme (JCS)",
+      "authors": [
+        "A. Rundgren",
+        "B. Jordan",
+        "S. Erdtman"
+      ],
+      "year": 2020,
+      "publisher": "RFC Editor",
+      "officialSource": "https://www.rfc-editor.org/info/rfc8785",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8785",
+      "primaryMetadataSource": "https://www.rfc-editor.org/rfc/rfc8785.txt",
+      "catalogId": "CL28532",
+      "catalogRowAtCheck": 54457,
+      "citation": "A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020."
+    },
+    {
+      "catalogId": "CL18623",
+      "catalogRowAtCheck": 43656,
+      "doi": "10.17487/RFC8032",
+      "crossrefDoi": "10.17487/rfc8032",
+      "title": "Edwards-Curve Digital Signature Algorithm (EdDSA)",
+      "authors": [
+        "S. Josefsson",
+        "I. Liusvaara"
+      ],
+      "year": 2017,
+      "publisher": "RFC Editor",
+      "crossrefPages": null,
+      "officialSource": "https://www.rfc-editor.org/info/rfc8032",
+      "crossrefSource": "https://api.crossref.org/works/10.17487/RFC8032"
+    }
+  ]
+}
