@@ -225,7 +225,10 @@ export async function boot(page: Page, theme: 'dark' | 'light'): Promise<void> {
   // named failure naming the locator.
   page.setDefaultTimeout(20_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.addInitScript((t) => localStorage.setItem('theme', t), theme)
+  await page.addInitScript((t) => {
+    if (window.top !== window) return // the Challenge runs Python in a sandboxed frame that has no storage
+    localStorage.setItem('theme', t)
+  }, theme)
   await page.goto('.')
   expect(
     await page.evaluate(() => matchMedia('(prefers-reduced-motion: reduce)').matches),
@@ -871,10 +874,23 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
   await expect(page.locator('#stage-4 tbody tr')).toHaveCount(5)
   await scanAt('Stage 4 re-run under JCS')
 
-  await page.locator('#app a').first().hover()
+  await page.locator('#app section a').first().hover()
   await scanAt('an in-prose link hovered')
 
   await page.uncheck('#jcs-toggle')
   await expect(page.locator('#stage-1 [role="status"]')).toContainText('INVALID ✗')
   await scanAt('JCS off again, the finished page with every disclosure open')
+
+  // ── The Challenge: a finished run and a stopped run, with every disclosure open ──
+  for (const summary of await page.locator('#challenge summary:visible').all()) await summary.click()
+  await page.locator('#student-load-worked').click()
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'complete', { timeout: 120_000 })
+  await expect(page.locator('#student-wins')).toHaveText('10')
+  await scanAt('Challenge, a finished run')
+
+  await page.locator('#student-code').fill('def build_input(oracle) -> bytes:\n    raise RuntimeError("stopped on purpose")\n')
+  await page.locator('#student-run').click()
+  await expect(page.locator('#student-state')).toHaveAttribute('data-state', 'error', { timeout: 120_000 })
+  await scanAt('Challenge, a run that stopped with an error')
 }

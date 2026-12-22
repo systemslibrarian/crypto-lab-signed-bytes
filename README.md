@@ -6,6 +6,8 @@
 
 The UI's core contract is **verdict separation**: the raw cryptographic result ("Signature: valid/invalid") and the security verdict ("OK / FAIL-CLOSED / ALARM") are separate, independently computed indicators. Color tracks system integrity, never the boolean — the centerpiece stage shows a *genuinely valid* signature next to a *red ALARM*, because two conforming parsers recover two different meanings from the same signed bytes.
 
+In the **Challenge**, students write Python programs that build such documents themselves: one with other bytes and the same meaning, and one with a valid signature and two meanings. They measure how often their programs win against fresh keys and documents.
+
 Everything cryptographic is real and runs in the browser; keys are generated per page load and never persisted. **This is a teaching demo, not production crypto.** It does not prove anything about key management, transport security, or the security of Ed25519 itself.
 
 ## Exhibits
@@ -18,8 +20,49 @@ Everything cryptographic is real and runs in the browser; keys are generated per
 6. **Stage 4: number spellings** — `1`, `1.0`, `1e0`, `1.0000000000000001` (plus your own): the four supplied spellings are distinct byte strings for the same binary64 value, and only the original spelling `1` survives the default byte round trip. Custom rows have their own parsed value and verdict. Expert notes cover what JCS numbers do and don't preserve.
 7. **Stage 5: the signature boundary** — a drawn receive pipeline (wire bytes → parse → NFC normalize → JCS serialize) with a draggable slider that moves the signature tap between its four stages. Flip on in-transit re-encodings and watch the real verifier's tolerance grow monotonically as the boundary moves — then read the full 4×4 tolerance matrix, every cell of which is a live sign/verify run. What the signature no longer notices is attacker-writable without detection; what it still notices breaks for every honest middlebox too.
 8. **The tally** — a scoreboard computed by actually re-running every stage with JCS on: it fixes key order and number form; it does not fix Unicode composition; it refuses duplicate keys instead of canonicalizing them.
+9. **Challenge: build the documents in Python** — two exercises at beginner level, described [below](#challenge-build-the-documents-in-python).
 
 The **JCS toggle** applies RFC 8785 before signing and verifying in the sandbox and Stages 1–4. The Stage 5 slider chooses its boundary independently. The tally runs both settings for the supplied Stages 1–4 examples.
+
+## Challenge: Build the Documents in Python
+
+The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-signed-bytes/#challenge) lets
+students write and run Python in the page. It has two exercises, both at beginner level.
+
+| Exercise | What the program receives | What it must return |
+| --- | --- | --- |
+| Change the bytes, keep the meaning | a signed JSON document | a document that the raw verifier refuses and the JCS verifier accepts |
+| Get one signature for two meanings | an approved document with `"role": "user"` | a document that the service signs and in which the application reads `"role": "admin"` |
+
+Every game makes a new Ed25519 key pair and a new document, with random numbers, a city whose name has
+an accented letter, a nested object and a random order of the names. A stored answer therefore does not work.
+
+The first exercise is won only when both are true:
+
+1. The raw verifier refuses the returned bytes.
+2. The JCS verifier accepts the returned document.
+
+The second exercise is won only when all of these are true:
+
+1. The policy check, which keeps the first value of a repeated name, reads exactly the approved document.
+2. The signature over the exact bytes is valid.
+3. The application, which keeps the last value, reads `"role": "admin"`.
+4. The application reads every other value unchanged.
+5. The JCS verifier refuses the document.
+
+The page counts wins over 10 to 20 fresh games and shows the success rate with a 95% interval. The two
+worked solutions win every game and the starters win none. Two controls win none either: a rewritten
+document in which the accented letter is split into a letter and a separate accent, and a document that
+says `"role": "admin"` only once. An exception, a wrong return type or a timeout stops the run as an error and is
+never counted as a win. The result is about the readers and verifiers in this lab, not about a real service.
+
+The answers are judged by the same functions as Stages 1 and 3, in `src/lab/stages.ts`. The rules of the
+games are in `src/challenge/signed-json.ts`. Python runs in the browser with Pyodide, which is served
+from this site and is loaded only after the first run.
+
+**Python kit.** The panel links to `signed-bytes-python-kit.zip`, which plays the same games on your own
+computer. It needs Python 3.10 or newer and nothing else. Its source is in [`python/`](python/), with its
+own [README](python/README.md).
 
 ## When to Use It
 
@@ -57,8 +100,9 @@ git clone https://github.com/systemslibrarian/crypto-lab-signed-bytes.git
 cd crypto-lab-signed-bytes
 npm install
 npm run dev        # Vite dev server
-npm test           # Vitest unit + KAT suite
+npm test           # Python kit tests, then the Vitest unit + KAT suite
 npm run build      # typecheck + production build
+npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
 ```
 
@@ -78,6 +122,9 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
   - Hand-rolled parser: strict-grammar rejection suite and all three duplicate-key policies.
   - Stage logic: every verdict in the UI (fail-closed, repaired-by-JCS, the valid-signature ALARM) is asserted against the real primitives, and the entire Stage 5 tolerance matrix — all 16 boundary×mutation cells plus its monotonicity — is tested.
   - **Property tests** (seeded, reproducible): canonicalization is a fixed point and parse-stable over 600 generated documents; `serializeNumber` recovers the exact double from 2,000 random bit patterns (the shortest-round-trip property behind RFC 8785 Appendix B); random canonical documents sign/verify and any single flipped byte fails.
+- **Challenge tests** (`src/challenge/signed-json.test.ts`, 83 of the unit tests): 72 documents with expected decisions that were computed with the Python packages `cryptography` and `rfc8785`, every win condition on its own, and fresh games. The 14 tests of the Python kit in `python/tests/` check its separate reader, JCS writer and Ed25519 against the same documents, RFC 8032 §7.1 and RFC 8785 Appendix B. The values are in `python/fixtures/signed-bytes.json`.
+- **48 deliberate mistakes** in the rules of the Challenge, applied one at a time. Each one must make its named test fail. The result is recorded in `mutation-evidence-challenge.json`.
+- **Challenge browser tests** (`e2e/challenge.spec.ts`) run the starters, the solutions, the controls and programs that break a rule in the built page.
 - **Browser behavior tests** (`e2e/behavior.spec.ts`) drive the built page the way a learner does — clicks and keyboard — and assert the headline teaching outcomes in the rendered UI: the walkthrough's fail-closed ending, what the JCS toggle does and does not repair, the valid-signature ALARM with both parser views, the keyboard-dragged boundary flip, the complete 16-cell matrix, and the measured scoreboard.
 - **Accessibility gate**: `@axe-core/playwright` scans the production build in **both** themes for WCAG 2.1 A/AA; violations block the GitHub Pages deploy (`.github/workflows/deploy.yml`).
 - Hand-rolled teaching parts: `src/jcs/canonicalize.ts` (RFC 8785) and `src/json/parse.ts` (RFC 8259 + duplicate policies). Library crypto: `@noble/ed25519` + `@noble/hashes` — the signature scheme is not the lesson here, the bytes it binds are.

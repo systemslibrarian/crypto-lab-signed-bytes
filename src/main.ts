@@ -1,6 +1,7 @@
 import './style.css'
 import { toHex } from './core/bytes'
 import { generateKeypair } from './crypto/ed25519'
+import { mountSignedBytesChallenge } from './student-challenge'
 import type { LabCtx } from './ui/context'
 import { h } from './ui/dom'
 import { mountMechanism } from './ui/mechanism'
@@ -53,4 +54,18 @@ const mounts: Record<string, (root: HTMLElement, ctx: LabCtx) => void> = {
 for (const [name, mountFn] of Object.entries(mounts)) {
   const el = document.querySelector<HTMLElement>(`[data-mount="${name}"]`)
   if (el) mountFn(el, ctx)
+}
+
+const challenge = document.getElementById('challenge')
+if (challenge) {
+  mountSignedBytesChallenge(challenge)
+
+  // Earlier Challenge links in the Crypto Lab catalog used these two names.
+  const openOldLinks = (): void => {
+    if (location.hash !== '#student-adversary' && location.hash !== '#attack-challenge') return
+    history.replaceState(null, '', `${location.pathname}${location.search}#challenge`)
+    challenge.scrollIntoView({ block: 'start' })
+  }
+  openOldLinks()
+  window.addEventListener('hashchange', openOldLinks)
 }

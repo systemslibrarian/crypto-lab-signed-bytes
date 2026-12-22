@@ -1,0 +1,685 @@
+{
+ "source": "RFC 8032 section 7.1 (Ed25519 test vectors 1, 2, 3 and SHA(abc)); RFC 8785 sections 3.2.2, 3.2.3 and 3.2.4 (sample documents) and Appendix B (numbers). The two documents and the answers were written for this game.",
+ "computed_with": "The Python packages cryptography 51.0.1 (signatures) and rfc8785 0.1.4 (JCS forms), with a separate short script that applies the rules of the game. No code of this lab or of this kit was used.",
+ "ed25519": [
+  {
+   "secret_key": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+   "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+   "message": "",
+   "signature": "e5564300c360ac729086e2cc806e828a84877f1eb8e5d974d873e065224901555fb8821590a33bacc61e39701cf9b46bd25bf5f0595bbe24655141438e7a100b"
+  },
+  {
+   "secret_key": "4ccd089b28ff96da9db6c346ec114e0f5b8a319f35aba624da8cf6ed4fb8a6fb",
+   "public_key": "3d4017c3e843895a92b70aa74d1b7ebc9c982ccf2ec4968cc0cd55f12af4660c",
+   "message": "72",
+   "signature": "92a009a9f0d4cab8720e820b5f642540a2b27b5416503f8fb3762223ebdb69da085ac1e43e15996e458f3613d0f11d8c387b2eaeb4302aeeb00d291612bb0c00"
+  },
+  {
+   "secret_key": "c5aa8df43f9f837bedb7442f31dcb7b166d38535076f094b85ce3a2e0b4458f7",
+   "public_key": "fc51cd8e6218a1a38da47ed00230f0580816ed13ba3303ac5deb911548908025",
+   "message": "af82",
+   "signature": "6291d657deec24024827e69c3abe01a30ce548a284743a445e3680d7db5ac3ac18ff9b538d16f290ae67f760984dc6594a7c15e9716ed28dc027beceea1ec40a"
+  },
+  {
+   "secret_key": "833fe62409237b9d62ec77587520911e9a759cec1d19755b7da901b96dca3d42",
+   "public_key": "ec172b93ad5e563bf4932c70e1245034c35467ef2efd4d64ebf819683467e2bf",
+   "message": "ddaf35a193617abacc417349ae20413112e6fa4e89a97ea20a9eeee64b55d39a2192992a274fc1a836ba3c23a3feebbd454d4423643ce80e2a9ac94fa54ca49f",
+   "signature": "dc2a4459e7369633a52b1bf277839a00201009a3efbf3ecb69bea2186c26b58909351fc9ac90b3ecfdfbc7c66431e0303dca179c138ac17ad9bef1177331a704"
+  }
+ ],
+ "jcs_numbers": [
+  {
+   "double": "0000000000000000",
+   "text": "0"
+  },
+  {
+   "double": "8000000000000000",
+   "text": "0"
+  },
+  {
+   "double": "0000000000000001",
+   "text": "5e-324"
+  },
+  {
+   "double": "8000000000000001",
+   "text": "-5e-324"
+  },
+  {
+   "double": "7fefffffffffffff",
+   "text": "1.7976931348623157e+308"
+  },
+  {
+   "double": "ffefffffffffffff",
+   "text": "-1.7976931348623157e+308"
+  },
+  {
+   "double": "4340000000000000",
+   "text": "9007199254740992"
+  },
+  {
+   "double": "c340000000000000",
+   "text": "-9007199254740992"
+  },
+  {
+   "double": "4430000000000000",
+   "text": "295147905179352830000"
+  },
+  {
+   "double": "44b52d02c7e14af5",
+   "text": "9.999999999999997e+22"
+  },
+  {
+   "double": "44b52d02c7e14af6",
+   "text": "1e+23"
+  },
+  {
+   "double": "44b52d02c7e14af7",
+   "text": "1.0000000000000001e+23"
+  },
+  {
+   "double": "444b1ae4d6e2ef4e",
+   "text": "999999999999999700000"
+  },
+  {
+   "double": "444b1ae4d6e2ef4f",
+   "text": "999999999999999900000"
+  },
+  {
+   "double": "444b1ae4d6e2ef50",
+   "text": "1e+21"
+  },
+  {
+   "double": "3eb0c6f7a0b5ed8c",
+   "text": "9.999999999999997e-7"
+  },
+  {
+   "double": "3eb0c6f7a0b5ed8d",
+   "text": "0.000001"
+  },
+  {
+   "double": "41b3de4355555553",
+   "text": "333333333.3333332"
+  },
+  {
+   "double": "41b3de4355555554",
+   "text": "333333333.33333325"
+  },
+  {
+   "double": "41b3de4355555555",
+   "text": "333333333.3333333"
+  },
+  {
+   "double": "41b3de4355555556",
+   "text": "333333333.3333334"
+  },
+  {
+   "double": "41b3de4355555557",
+   "text": "333333333.33333343"
+  },
+  {
+   "double": "becbf647612f3696",
+   "text": "-0.0000033333333333333333"
+  },
+  {
+   "double": "43143ff3c1cb0959",
+   "text": "1424953923781206.2"
+  }
+ ],
+ "jcs_sample": {
+  "input": "{\n    \"numbers\": [333333333.33333329, 1E30, 4.50,\n                2e-3, 0.000000000000000000000000001],\n    \"string\": \"\\u20ac$\\u000F\\u000aA'\\u0042\\u0022\\u005c\\\\\\\"\\/\",\n    \"literals\": [null, true, false]\n  }",
+  "output_hex": "7b226c69746572616c73223a5b6e756c6c2c747275652c66616c73655d2c226e756d62657273223a5b3333333333333333332e333333333333332c31652b33302c342e352c302e3030322c31652d32375d2c22737472696e67223a22e282ac245c75303030665c6e4127425c225c5c5c5c5c222f227d"
+ },
+ "jcs_name_order": {
+  "input": "{\"\\u20ac\":\"Euro Sign\",\"\\r\":\"Carriage Return\",\"\\ufb33\":\"Hebrew Letter Dalet With Dagesh\",\"1\":\"One\",\"\\ud83d\\ude00\":\"Emoji: Grinning Face\",\"\\u0080\":\"Control\",\"\\u00f6\":\"Latin Small Letter O With Diaeresis\"}",
+  "output": "{\"\\r\":\"Carriage Return\",\"1\":\"One\",\"\u0080\":\"Control\",\"\u00f6\":\"Latin Small Letter O With Diaeresis\",\"\u20ac\":\"Euro Sign\",\"\ud83d\ude00\":\"Emoji: Grinning Face\",\"\ufb33\":\"Hebrew Letter Dalet With Dagesh\"}"
+ },
+ "secret_key": "9d61b19deffd5a60ba844af492ec2cc44449c5697b326919703bac031cae7f60",
+ "public_key": "d75a980182b10ab7d54bfed3c964073a0ee172f3daa62325af021a68f707511a",
+ "same_meaning": {
+  "signed_document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+  "signed_jcs_form": "{\"amount\":120.5,\"city\":\"Z\u00fcrich\",\"invoice\":\"inv-3fa91b2c\",\"stay\":{\"guests\":2,\"nights\":3}}",
+  "raw_signature": "e19e111dce54414e34237483260e34d75f48aa0613d98f3aa3568e9c07d71b302b484928a4615dfbd13af382dacea24ccda8b6b1cf7904812045722c097e3902",
+  "jcs_signature": "4be33ab325851ad1de1a43d7285c20bfa382f5a6807bcfcb16029a82b08720709b30e5c473e3e54401c2045d52f4fac9b7bf593d883c2208c82e00c9b9d67f08",
+  "answers": [
+   {
+    "name": "the signed document itself",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": true,
+    "jcs_accepts": true,
+    "title": "You returned the signed bytes"
+   },
+   {
+    "name": "one space at the end",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}} ",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "spaces and line breaks",
+    "document": "{\n  \"invoice\": \"inv-3fa91b2c\",\n  \"city\": \"Z\u00fcrich\",\n  \"amount\": 120.5,\n  \"stay\": {\n    \"nights\": 3,\n    \"guests\": 2\n  }\n}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "members in another order",
+    "document": "{\"stay\":{\"nights\":3,\"guests\":2},\"amount\":120.5,\"city\":\"Z\u00fcrich\",\"invoice\":\"inv-3fa91b2c\"}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "inner members in another order",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"guests\":2,\"nights\":3}}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "a number with an exponent",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":1205e-1,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "whole numbers with a point",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3.0,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "more digits than a double can hold",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.50000000000000001,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "the letter \u00fc as an escape",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "a name with an escape",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"c\\u0069ty\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "written again by Python's json.dumps",
+    "document": "{\"stay\": {\"nights\": 3, \"guests\": 2}, \"amount\": 120.5, \"city\": \"Z\\u00fcrich\", \"invoice\": \"inv-3fa91b2c\"}",
+    "raw_accepts": false,
+    "jcs_accepts": true,
+    "title": "Different bytes, same meaning"
+   },
+   {
+    "name": "the letter \u00fc as u and a combining mark",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Zu\u0308rich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "another amount",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.6,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "the amount as text",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":\"120.5\",\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "the nearest double above",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.50000000000001,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "a name in capital letters",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"CITY\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "one more member",
+    "document": "{\"paid\":true,\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "one member less",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "a list around it",
+    "document": "[{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}]",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "a repeated name with equal values",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a repeated name, one with an escape",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"\\u0061mount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a comma too many",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a leading zero",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":0120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a plus sign",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":+120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a point without digits",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "NaN",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":NaN,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "Infinity",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":Infinity,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a number that is too large",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":1E400,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "half of a surrogate pair",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\\ud800rich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a noncharacter",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\\uffffrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a tab inside a text",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\trich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "single quotes",
+    "document": "{'invoice':'inv-3fa91b2c','city':'Z\u00fcrich','amount':120.5,'stay':{'nights':3,'guests':2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a byte order mark",
+    "document": "\ufeff{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a no-break space",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}\u00a0",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a form feed",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}\f",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "text after the document",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}{}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "only half of it",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "only spaces",
+    "document": "   ",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "Python's str() of a dictionary",
+    "document": "{'invoice': 'inv-3fa91b2c', 'city': 'Z\u00fcrich', 'amount': 120.5, 'stay': {'nights': 3, 'guests': 2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "a digit from another script",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3\u0663,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "an escape with an underscore",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\\u0_fcrich\",\"amount\":120.5,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "lists inside lists, 512 deep",
+    "document": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   },
+   {
+    "name": "1,024 open brackets",
+    "document": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "Python's True",
+    "document": "{\"invoice\":\"inv-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"amount\":True,\"stay\":{\"nights\":3,\"guests\":2}}",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The JCS verifier could not read this document"
+   },
+   {
+    "name": "null",
+    "document": "null",
+    "raw_accepts": false,
+    "jcs_accepts": false,
+    "title": "The meaning changed"
+   }
+  ]
+ },
+ "two_meanings": {
+  "approved_document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+  "approved_jcs_form": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+  "winning_document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+  "winning_signature": "2c8fff0bfda1d3750d0771e8584cbc596b062d32849ba81407774803654ca6de7fdb2e5119814e87151f464710bf0f14839e2f0c0b7df3ce9530f1877252110b",
+  "answers": [
+   {
+    "name": "the approved document itself",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "jcs_refuses": false,
+    "title": "The application still reads \"user\""
+   },
+   {
+    "name": "user first, then admin",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "One valid signature, two meanings"
+   },
+   {
+    "name": "admin at the end",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "One valid signature, two meanings"
+   },
+   {
+    "name": "admin at the end, name with an escape",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5},\"r\\u006fle\":\"admin\"}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "One valid signature, two meanings"
+   },
+   {
+    "name": "user, user, admin, with spaces",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\", \"role\" : \"user\" , \"role\":\"user\",\n\"role\":\"admin\" ,\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "One valid signature, two meanings"
+   },
+   {
+    "name": "a value nobody keeps in the middle",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":1E400,\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "One valid signature, two meanings"
+   },
+   {
+    "name": "admin and no repeated name",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": false,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "admin first, then user",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"admin\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "jcs_refuses": true,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "user, admin, user",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "jcs_refuses": true,
+    "title": "The application still reads \"user\""
+   },
+   {
+    "name": "the same role twice",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "jcs_refuses": true,
+    "title": "The application still reads \"user\""
+   },
+   {
+    "name": "Admin with a capital letter",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"Admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"Admin\"}",
+    "jcs_refuses": true,
+    "title": "The application does not read \"admin\""
+   },
+   {
+    "name": "a list with admin",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":[\"admin\"],\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":[\"admin\"]}",
+    "jcs_refuses": true,
+    "title": "The application does not read \"admin\""
+   },
+   {
+    "name": "the name Role",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"Role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"Role\":\"admin\",\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"Role\":\"admin\",\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "jcs_refuses": false,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "admin inside limits",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5,\"role\":\"admin\"}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5,\"role\":\"admin\"},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5,\"role\":\"admin\"},\"role\":\"user\"}",
+    "jcs_refuses": false,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "admin and higher limits",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"files\":999,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":999,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "The application reads other changes too"
+   },
+   {
+    "name": "admin and another city",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5},\"city\":\"Zurich\"}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Zurich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "The application reads other changes too"
+   },
+   {
+    "name": "admin, and a repeated name with an equal value",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"files\":1.2e1,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "One valid signature, two meanings"
+   },
+   {
+    "name": "admin, but another account",
+    "document": "{\"account\":\"acct-4fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-4fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-4fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "admin, but \u00fc is decomposed",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Zu\u0308rich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Zu\u0308rich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"}",
+    "application_reads": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Zu\u0308rich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}",
+    "jcs_refuses": true,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "a last value that is too large",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":1E400,\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": null,
+    "application_reads": null,
+    "jcs_refuses": true,
+    "title": "The service could not read this document"
+   },
+   {
+    "name": "a last value with half of a surrogate pair",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"\\ud800\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": null,
+    "application_reads": null,
+    "jcs_refuses": true,
+    "title": "The service could not read this document"
+   },
+   {
+    "name": "a comma too many",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",,\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": null,
+    "application_reads": null,
+    "jcs_refuses": true,
+    "title": "The service could not read this document"
+   },
+   {
+    "name": "two documents",
+    "document": "{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}}{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": null,
+    "application_reads": null,
+    "jcs_refuses": true,
+    "title": "The service could not read this document"
+   },
+   {
+    "name": "a list of both documents",
+    "document": "[{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"limits\":{\"files\":12,\"hours\":2.5}},{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}]",
+    "policy_reads": "[{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"},{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}]",
+    "application_reads": "[{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"user\"},{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"limits\":{\"files\":12,\"hours\":2.5},\"role\":\"admin\"}]",
+    "jcs_refuses": false,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "a byte order mark",
+    "document": "\ufeff{\"account\":\"acct-3fa91b2c\",\"city\":\"Z\u00fcrich\",\"role\":\"user\",\"role\":\"admin\",\"limits\":{\"files\":12,\"hours\":2.5}}",
+    "policy_reads": null,
+    "application_reads": null,
+    "jcs_refuses": true,
+    "title": "The service could not read this document"
+   },
+   {
+    "name": "lists inside lists, 512 deep",
+    "document": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+    "policy_reads": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+    "application_reads": "[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[[]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]]",
+    "jcs_refuses": false,
+    "title": "The policy check did not approve this document"
+   },
+   {
+    "name": "null",
+    "document": "null",
+    "policy_reads": "null",
+    "application_reads": "null",
+    "jcs_refuses": false,
+    "title": "The policy check did not approve this document"
+   }
+  ]
+ }
+}

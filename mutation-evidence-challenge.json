@@ -1,0 +1,298 @@
+{
+  "recordedAt": "2026-12-22T02:52:43.042Z",
+  "testFile": "src/challenge/signed-json.test.ts",
+  "sourceSha256": "587674d315fd6a4aae743ec8607c46855eadc299484e15de8a9d830543c6f051",
+  "baselineArtifactSha256": "69b9327f787d0225a988726f2b194511e8896022771cd370ef1fa0299f492c0a",
+  "restoredArtifactSha256": "69b9327f787d0225a988726f2b194511e8896022771cd370ef1fa0299f492c0a",
+  "mutations": [
+    {
+      "name": "the raw refusal is dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "2d7f4c0a0c40a85da0c1bcf2bf4f85bb47f832d6d27a1b483ff2139d8260421a",
+      "failedTest": "same-meaning needs a raw refusal and a JCS acceptance"
+    },
+    {
+      "name": "the JCS acceptance is dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "7aaf796b3c1c587458383c4715c04a7316d9db00b0544206d9e301dd51e0e7a4",
+      "failedTest": "same-meaning needs a raw refusal and a JCS acceptance"
+    },
+    {
+      "name": "the approval is dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "ab4f77640835985fb6b00a1fa1c4140165658f10475433bd08c0202665acb5db",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the valid signature is dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "aac126c1a8760bdc2537af82113a8607e24ab0b79f5a86ce224ad13a67817c50",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the admin role is dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "0c2b2a912cef4825576e9534ed4b740096fc37657a04fe4d1863fa3f1be394b4",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the unchanged values are dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "343c58c842b51e15f93d6542f7da5d827bf62ca4514af96ddd2aa2c59153af04",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the JCS refusal is dropped from the win",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "13d48afcb5103adf2e09a8af8da741ba3b819d4b61702f1e92e7fed27e204600",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the JCS verifier is asked twice and the raw verifier never",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "e8d134fcfb82ef833c7ce04da80e1e596b9e1fc73299d9023aa6d79b99b178a2",
+      "failedTest": "same-meaning needs a raw refusal and a JCS acceptance"
+    },
+    {
+      "name": "the raw verifier is asked twice and the JCS verifier never",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "a652fbcd35c094e5a1b68ed29229056949e64b6f0c0192ffb13606dee32543ca",
+      "failedTest": "same-meaning needs a raw refusal and a JCS acceptance"
+    },
+    {
+      "name": "the policy check reads the last value",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "9f353d69ed3f4765a0d834d705cbf06637f16cd0e13d879f3f909436987f8a7c",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the application reads the first value",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "507c6ede5e99670f4678c0f381defa047c9b7037140a663adc3120f3386e4d63",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the service and the application are asked with JCS",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "3e9fd9e3709ab1d50822652ae21bdfb182a7120eb818d4bbadbabf64057cde30",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the JCS verifier of the second exercise works without JCS",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "c1ebb89572fe85f35a75edb06dab8c629a5a8157763c56351f038446ad109ca4",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "every signature counts as valid",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "538201893dcae85c908e20713627dfac101c62ad12e22fa929a2b3cbe16f8500",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "the JCS verifier is never asked whether it refuses",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "9f98630534c11600e40db2ae99c532f8f237bcbde1dd2a92c3fe07c4b30249d9",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "any role except user counts as admin",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "7c27acafd4c65c12f89104bf0a821d4302b1b0989566f93c83b2772ef541e5df",
+      "failedTest": "two-meanings, Admin with a capital letter: The application does not read \"admin\""
+    },
+    {
+      "name": "the other values are not compared",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "e20fadc49ef23dea30aa92c2c1aea8b1590e8b3c19738c80d516cf7bf30a8240",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "every game has the same number",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "cc6b94f4e460b8b4bd306a326812b9e7cb59c224c74fe573a7c7bc71e90ad660",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same city",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "3041b79153fb2f81bc83636309eb5248d8d2671bd9195b313c711fbd4e23accd",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same amount",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "2e132d321bd706eace5daef70ead12176c4098e61584c804034bd57513b8f362",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same number of nights",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "d856e885088b6bcf8a7d33582e83f267802d0aada87a94ef06837855e9ed285b",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same number of guests",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "7a2c6d43b3e0ef6427f733d286e07347e5501328828893e6eb44ae8c6d73a5e3",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same limit for files",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "37e36946e2306ee31a54ff6c88b835e3c06e5e0521885dc374532d47bed9327c",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same limit for hours",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "95ea8615af8260a14c3c7b7e5d6a26df6800bde34019e16bd19615b79ba55b5d",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "every game has the same key pair",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "fd7898a449e778bafe4491e40032a1e4ca45575b138403b4d3b936e7314f4777",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "the order of the entries never changes",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "c7c6bf3c772330fa6889622f7a7fe3da416a5be60f6627c0ab705bcac8b38673",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "a document may be in JCS form already",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "050cee455aa1252b5587e97477932a19100e35b20e458426a3a21f9cb3e7be0a",
+      "failedTest": "every game has a new key and a new document, never in JCS form"
+    },
+    {
+      "name": "the document already gives the admin role",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "d707551304d91a39ba203e1e56bcfde9b522c51714cfa8a559e65592a8aae453",
+      "failedTest": "the solutions win and the controls lose"
+    },
+    {
+      "name": "the fixed document is ignored",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "95a18542d97b591d61e09631439316cc98bcd2fee06022d5545c1f3986764590",
+      "failedTest": "the exported record states every decision"
+    },
+    {
+      "name": "the reason of the JCS verifier is not given",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "474a8fba96985c163cd4911c62b76a6aed165bb9d0905edde77d8d5764fa1e3e",
+      "failedTest": "the explanation gives the reason of the reader that refused"
+    },
+    {
+      "name": "the reason of the service is not given",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "cd54962c8642525751a54b1ef36bf6bf29ddc556ad23f0df1d08b5250b34148d",
+      "failedTest": "the explanation gives the reason of the reader that refused"
+    },
+    {
+      "name": "the returned original is explained as changed",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "f89d2fdefdeee3efc5b1f773944a1026b665429c09d7e85a82fc75481bc3cc8d",
+      "failedTest": "same-meaning needs a raw refusal and a JCS acceptance"
+    },
+    {
+      "name": "a refused policy check is not explained",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "ebc049bfce92744a0b58c779b9c584b310d86ba7900f34dc960cfeca893a7483",
+      "failedTest": "the solutions win and the controls lose"
+    },
+    {
+      "name": "a signature that is not valid is not explained",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "b1a5a3547f7ffe2c7fe1f51396c09de36f750b0540f27594f862b30058932f65",
+      "failedTest": "two-meanings needs all five conditions"
+    },
+    {
+      "name": "another role is not explained",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "e4ea7d23f9e9f0084856d61f5436a29cc0c30cd472562f5fb7f4b23f848d58bd",
+      "failedTest": "two-meanings, Admin with a capital letter: The application does not read \"admin\""
+    },
+    {
+      "name": "the same role is explained as another role",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "5465ee4897a4c3747848f06ae34fa09afaa31cebe20419b936fda4b7ac5511f2",
+      "failedTest": "two-meanings, the same role twice: The application still reads \"user\""
+    },
+    {
+      "name": "changes to other values are explained as a JCS decision",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "c334826bfda4aca506dba8610f42fc7de206b505b2c82cbe4696d1a26c4a0926",
+      "failedTest": "two-meanings, admin and higher limits: The application reads other changes too"
+    },
+    {
+      "name": "text is accepted without its own message",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "68b510c48be26b9e9a561fc95b93f781d3f62f7e34b8bd4ff05bce8b9de2be23",
+      "failedTest": "only 1 to 1,024 bytes of UTF-8 are an answer"
+    },
+    {
+      "name": "an empty answer is allowed",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "19d8c6ca396ebc34e88d17a3159c50781da66db93f1cd60fdd96fa74c35bb4ba",
+      "failedTest": "only 1 to 1,024 bytes of UTF-8 are an answer"
+    },
+    {
+      "name": "one byte more than the limit is allowed",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "8f0f5210a40c6933f0597b9703dee6bae7f95154d61b8d330bb9dd7dce8cb88c",
+      "failedTest": "only 1 to 1,024 bytes of UTF-8 are an answer"
+    },
+    {
+      "name": "broken UTF-8 is repaired",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "0406143cdeef74d8208b0007475533cd2e70f4e6bb4ded5dc139962dfa2fcc72",
+      "failedTest": "only 1 to 1,024 bytes of UTF-8 are an answer"
+    },
+    {
+      "name": "a byte order mark is removed",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "e4a538512486d2362cbabb1982409da35b431ff17d3ae6e414c604473cfc4f99",
+      "failedTest": "only 1 to 1,024 bytes of UTF-8 are an answer"
+    },
+    {
+      "name": "an argument to info() is ignored",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "9bc7d8479bcf491af9bbf06d7603458185b666f8a744eab2318f1009c1445628",
+      "failedTest": "info() gives the document only, without arguments, at most 8 times"
+    },
+    {
+      "name": "info() may be called more often",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "f39931d32d1c84744de63fda6f036f9f82e22366c292ee88ef35992aaa68df9e",
+      "failedTest": "info() gives the document only, without arguments, at most 8 times"
+    },
+    {
+      "name": "info() also gives the secret key",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "703434e733725eeb41bdd36e7dbdfbf4e9ea12f1a9dae6e4df75228c7fd1cb09",
+      "failedTest": "info() gives the document only, without arguments, at most 8 times"
+    },
+    {
+      "name": "the record never shows a valid signature",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "b4c815c4395b680107bb94651a3a40b0972b62818f5539cfa6a4f9b25784245e",
+      "failedTest": "the exported record states every decision"
+    },
+    {
+      "name": "the record shows a signature without an approval",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "c423a4dac91ceac89dc5fa6315d9ea82a17477bcfc335f6f986ff5133eed9f6b",
+      "failedTest": "without an approval the record has no signature and nothing that the application reads"
+    },
+    {
+      "name": "the record gives the raw decision the wrong way round",
+      "file": "src/challenge/signed-json.ts",
+      "artifactSha256": "604dc58559e1f77f1bb18bd1825043a0182a9f586d47beefa30294f461516c0e",
+      "failedTest": "the exported record states every decision"
+    }
+  ],
+  "allKilled": true
+}
