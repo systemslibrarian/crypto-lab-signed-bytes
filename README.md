@@ -106,6 +106,8 @@ forgery. Noble Ed25519 v3 uses the synchronous SHA-512 provider and strict
 
 - **JSON canonicalization.** A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. [doi:10.17487/RFC8785](https://doi.org/10.17487/RFC8785). The JCS specification for turning JSON values into a canonical byte representation.
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The EdDSA function and encoding reference for the lab’s signatures.
+- **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.
+- **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.
 
 <!-- END GENERATED FURTHER READING -->
 
