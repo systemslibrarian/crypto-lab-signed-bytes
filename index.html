@@ -408,16 +408,34 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications and original publications for the constructions and implementation interfaces used in this lab.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>JSON canonicalization.</strong> A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. <a href="https://doi.org/10.17487/RFC8785" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8785</a>. The JCS specification for turning JSON values into a canonical byte representation.</li>
-      <li role="listitem"><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The EdDSA function and encoding reference for the lab’s signatures.</li>
-      <li role="listitem"><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.</li>
-      <li role="listitem"><strong>EdDSA in the digital signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.</li>
+      <li><strong>JSON canonicalization.</strong> A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. <a href="https://doi.org/10.17487/RFC8785" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8785</a>. The JCS specification for turning JSON values into a canonical byte representation.</li>
+      <li><strong>Original Ed25519 paper.</strong> D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012. <a href="https://doi.org/10.1007/s13389-012-0027-1" target="_blank" rel="noopener noreferrer">doi:10.1007/s13389-012-0027-1</a>. Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers.</li>
+      <li><strong>Ed25519 signatures.</strong> S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. <a href="https://doi.org/10.17487/RFC8032" target="_blank" rel="noopener noreferrer">doi:10.17487/RFC8032</a>. The EdDSA function and encoding reference for the lab’s signatures.</li>
+      <li><strong>Parsing-ambiguity attacks.</strong> L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010. <a href="https://doi.org/10.1504/IJESDF.2010.032333" target="_blank" rel="noopener noreferrer">doi:10.1504/IJESDF.2010.032333</a>. Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently.</li>
+      <li><strong>Spoofing the content of signed PDFs.</strong> V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. <a href="https://doi.org/10.1145/3319535.3339812" target="_blank" rel="noopener noreferrer">doi:10.1145/3319535.3339812</a>. Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.</li>
+      <li><strong>Canonicalization as attack surface.</strong> N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. <a href="https://doi.org/10.48550/arXiv.2611.04461" target="_blank" rel="noopener noreferrer">doi:10.48550/arXiv.2611.04461</a>. Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.</li>
+      <li><strong>SHA-256 function specification.</strong> National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.180-4" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.180-4</a>. The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.</li>
+      <li><strong>EdDSA in the digital signature standard.</strong> National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. <a href="https://doi.org/10.6028/NIST.FIPS.186-5" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.186-5</a>. Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-ed25519-forge/">Ed25519 Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-jwt-forge/">JWT Forge</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-saml-binding/">SAML Binding</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-hash-zoo/">Hash Zoo</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 <footer class="scripture-footer">
       <p>So whether you eat or drink or whatever you do, do it all for the glory of God. — 1 Corinthians 10:31</p>

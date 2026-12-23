@@ -1,0 +1,18 @@
+[
+  {
+    "id": "ed25519-forge",
+    "title": "Ed25519 Forge"
+  },
+  {
+    "id": "jwt-forge",
+    "title": "JWT Forge"
+  },
+  {
+    "id": "saml-binding",
+    "title": "SAML Binding"
+  },
+  {
+    "id": "hash-zoo",
+    "title": "Hash Zoo"
+  }
+]

@@ -8,12 +8,44 @@
     "note": "The JCS specification for turning JSON values into a canonical byte representation."
   },
   {
+    "label": "Original Ed25519 paper",
+    "citation": "D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012.",
+    "doi": "10.1007/s13389-012-0027-1",
+    "catalogId": "CL22865",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers."
+  },
+  {
     "label": "Ed25519 signatures",
     "citation": "S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017.",
     "doi": "10.17487/RFC8032",
     "catalogId": "CL18623",
     "checkedUtc": "2026-12-21",
     "note": "The EdDSA function and encoding reference for the lab’s signatures."
+  },
+  {
+    "label": "Parsing-ambiguity attacks",
+    "citation": "L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010.",
+    "doi": "10.1504/IJESDF.2010.032333",
+    "catalogId": "EP2008-0419",
+    "checkedUtc": "2026-12-23",
+    "note": "Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently."
+  },
+  {
+    "label": "Spoofing the content of signed PDFs",
+    "citation": "V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019.",
+    "doi": "10.1145/3319535.3339812",
+    "catalogId": "CL12294",
+    "checkedUtc": "2026-12-23",
+    "note": "Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers."
+  },
+  {
+    "label": "Canonicalization as attack surface",
+    "citation": "N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026.",
+    "doi": "10.48550/arXiv.2611.04461",
+    "catalogId": "CL3940",
+    "checkedUtc": "2026-12-23",
+    "note": "Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5."
   },
   {
     "label": "SHA-256 function specification",

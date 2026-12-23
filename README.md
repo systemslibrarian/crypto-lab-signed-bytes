@@ -106,12 +106,6 @@ npm run test:challenge-mutations  # proves that the Challenge tests notice a bro
 npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
 ```
 
-## Related Demos
-
-- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/) — the curve itself: keygen, determinism, cofactor/ZIP215 verifier malleability.
-- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/) — token signing and algorithm-confusion failures.
-- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/) — the digests underneath the byte-diff views.
-
 ## Build & Verify
 
 `npm run ci` runs the entire local quality bar in one command: typecheck → unit tests → production build → browser suite.
@@ -151,11 +145,28 @@ forgery. Noble Ed25519 v3 uses the synchronous SHA-512 provider and strict
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
 - **JSON canonicalization.** A. Rundgren, B. Jordan, S. Erdtman. JSON Canonicalization Scheme (JCS). RFC 8785, 2020. [doi:10.17487/RFC8785](https://doi.org/10.17487/RFC8785). The JCS specification for turning JSON values into a canonical byte representation.
+- **Original Ed25519 paper.** D. J. Bernstein, N. Duif, T. Lange, P. Schwabe, B.-Y. Yang. High-speed high-security signatures. Journal of Cryptographic Engineering 2(2), pp. 77–89, 2012. [doi:10.1007/s13389-012-0027-1](https://doi.org/10.1007/s13389-012-0027-1). Introduces Ed25519, the signature system this lab runs: 32-byte public keys, 64-byte signatures, and fast signing and verification with defences against software side channels. The lab uses it unchanged; its lesson is which bytes the signature covers.
 - **Ed25519 signatures.** S. Josefsson, I. Liusvaara. Edwards-Curve Digital Signature Algorithm (EdDSA). RFC 8032, RFC Editor, 2017. [doi:10.17487/RFC8032](https://doi.org/10.17487/RFC8032). The EdDSA function and encoding reference for the lab’s signatures.
+- **Parsing-ambiguity attacks.** L. Chen, C. J. Mitchell. Parsing ambiguities in authentication and key establishment protocols. International Journal of Electronic Security and Digital Forensics 3(1), 2010. [doi:10.1504/IJESDF.2010.032333](https://doi.org/10.1504/IJESDF.2010.032333). Describes parsing ambiguity attacks on authentication and key establishment protocols, including protocols in international standards, with countermeasures; Stage 3 and the second Challenge exercise build a JSON case of the same kind, one signed byte string that two parsers read differently.
+- **Spoofing the content of signed PDFs.** V. Mladenov, C. Mainka, K. Meyer zu Selhausen, M. Grothe, J. Schwenk. 1 Trillion Dollar Refund: How To Spoof PDF Signatures. ACM CCS 2019, pp. 1–14, 2019. [doi:10.1145/3319535.3339812](https://doi.org/10.1145/3319535.3339812). Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers.
+- **Canonicalization as attack surface.** N. Fujie, S. Suzuki. A Security Analysis of Verifiable Credential Verification Pipelines: Attack Surface Arising from JSON-LD/RDFC Canonicalization Compared with SD-JWT VC and mdoc. arXiv preprint 2611.04461, 2026. [doi:10.48550/arXiv.2611.04461](https://doi.org/10.48550/arXiv.2611.04461). Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5.
 - **SHA-256 function specification.** National Institute of Standards and Technology (US). Secure Hash Standard (SHS). FIPS 180-4, NIST, 2015. [doi:10.6028/NIST.FIPS.180-4](https://doi.org/10.6028/NIST.FIPS.180-4). The SHA-256 specification for the actual byte-diff digest displays. Equal JSON meaning does not imply equal serialized bytes, and a digest by itself does not identify the signer.
 - **EdDSA in the digital signature standard.** National Institute of Standards and Technology (US). Digital Signature Standard (DSS). FIPS 186-5, NIST, 2023. [doi:10.6028/NIST.FIPS.186-5](https://doi.org/10.6028/NIST.FIPS.186-5). Section 7 specifies EdDSA within NIST’s digital-signature standard. Read it with RFC 8032 for the Ed25519 details used here and with RFC 8785 for the separate JSON representation rules. Neither standard makes arbitrary JSON re-serialization preserve signed bytes.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Ed25519 Forge](https://systemslibrarian.github.io/crypto-lab-ed25519-forge/)
+- [JWT Forge](https://systemslibrarian.github.io/crypto-lab-jwt-forge/)
+- [SAML Binding](https://systemslibrarian.github.io/crypto-lab-saml-binding/)
+- [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
+
+<!-- END GENERATED RELATED DEMOS -->
