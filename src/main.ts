@@ -1,6 +1,7 @@
 import './style.css'
 import { toHex } from './core/bytes'
 import { generateKeypair } from './crypto/ed25519'
+import { mountExhibitStrip } from './exhibit-strip'
 import { mountSignedBytesChallenge } from './student-challenge'
 import type { LabCtx } from './ui/context'
 import { h } from './ui/dom'
@@ -69,3 +70,5 @@ if (challenge) {
   openOldLinks()
   window.addEventListener('hashchange', openOldLinks)
 }
+
+mountExhibitStrip()

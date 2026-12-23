@@ -123,13 +123,6 @@ npm run test:a11y  # axe-core WCAG 2.1 AA gate (both themes), needs the build
 - **Accessibility gate**: `@axe-core/playwright` scans the production build in **both** themes for WCAG 2.1 A/AA; violations block the GitHub Pages deploy (`.github/workflows/deploy.yml`).
 - Hand-rolled teaching parts: `src/jcs/canonicalize.ts` (RFC 8785) and `src/json/parse.ts` (RFC 8259 + duplicate policies). Library crypto: `@noble/ed25519` + `@noble/hashes` — the signature scheme is not the lesson here, the bytes it binds are.
 
----
-
-*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
-
-*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*
-
-
 The JCS path rejects lone Unicode surrogates and Unicode noncharacters before signing, including
 nested string values and object property names (RFC 8785 §3.1 and RFC 7493 §2.1). Valid surrogate pairs and the
 intended NFC/NFD distinction are preserved. The JSON parser and NFC pipeline
@@ -170,3 +163,9 @@ The page and this list share `src/reading.json`. Run `npm run reading:write` in 
 - [Hash Zoo](https://systemslibrarian.github.io/crypto-lab-hash-zoo/)
 
 <!-- END GENERATED RELATED DEMOS -->
+
+---
+
+*Part of the [Crypto Lab](https://crypto-lab.systemslibrarian.dev/) suite.*
+
+*"So whether you eat or drink or whatever you do, do it all for the glory of God." — 1 Corinthians 10:31*

@@ -73,12 +73,19 @@ body {
   line-height: 1.55;
 }
 
-/* Base element rules scoped to #app so they never fight the shared top bar. */
-#app {
+/* The page's one content column: <main id="app">, the Challenge panel, Further
+   reading, Related demos and the footer all take its left and right edges. */
+.page-column {
   max-width: 68rem;
   margin: 0 auto;
-  padding: 0 clamp(0.9rem, 3vw, 2rem) 2rem;
+  padding: 0 clamp(0.9rem, 3vw, 2rem);
 }
+/* Every exhibit a strip link lands on clears the sticky top bar. */
+#app section[id] {
+  scroll-margin-top: 5rem;
+}
+
+/* Base element rules scoped to #app so they never fight the shared top bar. */
 #app p {
   margin: 0.5rem 0;
 }
@@ -126,7 +133,8 @@ body {
   border-radius: 5px;
   padding: 0 0.3em;
 }
-#app a {
+/* The exhibit strip's cells are links with their own look (below). */
+#app a:not(:where(.exhibit-strip-item)) {
   color: var(--accent-text);
   text-decoration: underline; /* persistent underline, never color alone */
 }
@@ -226,7 +234,7 @@ body {
   background: color-mix(in oklab, var(--accent) 14%, var(--panel-soft));
 }
 #app button:focus-visible,
-#app a:focus-visible,
+#app a:not(:where(.exhibit-strip-item)):focus-visible,
 #app input:focus-visible,
 #app textarea:focus-visible,
 #app [tabindex='0']:focus-visible {
@@ -763,13 +771,101 @@ body {
   padding: 0.45rem 0.7rem;
 }
 
-.scripture-footer {
-  border-top: 1px solid var(--border);
-  margin-top: 2.5rem;
-  padding: 1.1rem clamp(0.9rem, 3vw, 2rem) 1.6rem;
-  color: var(--text-dim);
-  font-size: 0.9rem;
-  text-align: center;
+/* ------------------------------------------------------------ exhibit strip */
+/* The strip. --strip-line is the cell boundary: map it to the lab's control-border colour, which must reach 3:1
+   against the page background and against a cell, hovered or not (the lab's non-text contrast gate measures it).
+   Each cell draws its own top and left line; the list draws the right and bottom edge, so every cell keeps a 3:1 edge.
+   Here --control-border #796b5e: 3.63:1 on --bg, 3.36:1 on a cell (--panel), 3.16:1 on a hovered cell. */
+.exhibit-strip { --strip-line: var(--control-border); margin: 1.25rem 0; }
+.exhibit-strip > ol,
+.exhibit-strip[role="tablist"] {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  gap: 0;
+  padding: 0;
+  list-style: none;
+  border-right: 1px solid var(--strip-line);
+  border-bottom: 1px solid var(--strip-line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.exhibit-strip > ol { margin: 0; }
+.exhibit-strip > ol > li { display: flex; }
+.exhibit-strip-item {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  min-height: 3.25rem;
+  margin: 0;
+  padding: .65rem .7rem;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  border-radius: 0;
+  box-shadow: inset 1px 1px 0 var(--strip-line);
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-size: .8rem;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.exhibit-strip-num { display: block; margin-bottom: .2rem; color: var(--text-dim); font-size: .68rem; letter-spacing: .08em; }
+.exhibit-strip-item:hover { background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.exhibit-strip-item:focus-visible { outline: 2px solid var(--focus); outline-offset: -2px; }
+.exhibit-strip-item[aria-selected="true"],
+.exhibit-strip-item[aria-current="true"] { border-bottom-color: var(--accent); }
+.exhibit-strip-item[aria-selected="true"] .exhibit-strip-num { color: var(--accent-text); }
+/* Nine cells in one row leave "normalization" wider than its cell below about 1,000 px (measured: 0.7 px over at
+   990, 10 px over at 900). Between the phone layout and 1,120 px the nine cells take three rows of three. */
+@media (min-width: 761px) and (max-width: 1120px) {
+  .exhibit-strip > ol { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .exhibit-strip > ol,
+  .exhibit-strip[role="tablist"] { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* An odd last cell takes the whole row. */
+  .exhibit-strip > ol > li:last-child:nth-child(odd),
+  .exhibit-strip[role="tablist"] > .exhibit-strip-item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+/* ------------------------------------------- the end of the page (standard) */
+#further-reading,
+.related-demos,
+.scripture-footer { box-sizing: border-box; }
+#further-reading {
+  margin: 2.5rem 0 1.5rem;
+  padding: 1.25rem 1.25rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--panel);
+}
+#further-reading h2,
+.related-demos h2 { margin: 0 0 .5rem; font-size: 1.3rem; line-height: 1.3; }
+#further-reading > p { margin: 0 0 .85rem; color: var(--text-dim); line-height: 1.55; }
+#further-reading ul { display: grid; gap: .65rem; margin: 0; padding-left: 1.25rem; }
+#further-reading li { line-height: 1.55; overflow-wrap: anywhere; }
+#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
+.related-demos { margin: 0 0 1.5rem; }
+.related-demos ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.related-demos a {
+  display: inline-block;
+  padding: .4rem .75rem;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--accent-text);
+  text-decoration: none;
+}
+.related-demos a:hover,
+.related-demos a:focus-visible { border-color: var(--accent); text-decoration: underline; }
+.scripture-footer { margin: 0; padding: 1.25rem 0 2.5rem; border-top: 1px solid var(--border); color: var(--text-dim); text-align: center; }
+.scripture-footer p { margin: .35rem 0; line-height: 1.55; }
+@media (max-width: 480px) {
+  #further-reading { padding: 1rem .9rem .85rem; }
 }
 
 
@@ -822,28 +918,9 @@ body {
   --student-alarm-bg: color-mix(in srgb, var(--alarm) 14%, var(--panel));
   --student-alarm-ink: var(--text);
   --student-display: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
+  margin: 1.6rem 0;
   padding: 1rem 1.15rem;
   border: 1px solid var(--border);
   border-radius: 12px;
   scroll-margin-top: 5rem;
 }
-
-#further-reading, #further-reading * { box-sizing: border-box; }
-#further-reading {
-  width: calc(100% - 2rem);
-  max-width: 1100px;
-  margin: 1.5rem auto;
-  padding: 1rem;
-  border: 1px solid var(--border);
-  border-radius: 12px;
-  background: var(--panel);
-  color: var(--text);
-  overflow-wrap: anywhere;
-}
-#further-reading h2 { margin-top: 0; }
-#further-reading ul { padding-left: 1.25rem; }
-#further-reading li + li { margin-top: 0.9rem; }
-#further-reading a { color: var(--accent-text); text-decoration: underline; text-underline-offset: 0.12em; }
