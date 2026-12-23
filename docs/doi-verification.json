@@ -204,7 +204,7 @@
         "doi": "10.48550/arXiv.2611.04461",
         "catalogId": "CL3940",
         "identityStatus": "OpenAlex title, year 2026 and first author Naohiro Fujie match the Master Catalog row. A preprint: OpenAlex lists no published version, so the arXiv DOI is used. The note keeps to the OpenAlex abstract.",
-        "selectionReason": "The attack surface that canonicalizing before signing adds to credential verification, the trade-off of the Stage 5 boundary."
+        "selectionReason": "The attack surface that RDFC-1.0 canonicalization and remote context loading add to credential verification, against formats that need neither; the trade-off of the Stage 5 boundary."
       }
     ]
   },

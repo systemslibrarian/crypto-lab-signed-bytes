@@ -37,7 +37,7 @@
     "doi": "10.1145/3319535.3339812",
     "catalogId": "CL12294",
     "checkedUtc": "2026-12-23",
-    "note": "Three attack classes let an attacker spoof the content of a signed PDF in 21 of 22 tested viewers, because each viewer verifies signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers."
+    "note": "Presents three attack classes that spoof the content of a signed PDF in 21 of 22 tested viewers and names a likely cause, that with no standard verification algorithm each viewer checks signatures in its own way; a document-format case of the gap Stage 3 shows between a signature check and the meaning a reader recovers."
   },
   {
     "label": "Canonicalization as attack surface",
@@ -45,7 +45,7 @@
     "doi": "10.48550/arXiv.2611.04461",
     "catalogId": "CL3940",
     "checkedUtc": "2026-12-23",
-    "note": "Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds denial of service, context injection and request forgery at default settings, while formats that sign without canonicalization (SD-JWT VC, mdoc) resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5."
+    "note": "Tests W3C credential verifiers that canonicalize JSON-LD with RDFC-1.0, a different scheme from the JCS used here, and finds at default settings denial of service through the canonicalization and context injection and server-side request forgery through remote context loading, while SD-JWT VC and mdoc, which need neither canonicalization nor external references, resisted every vector tested; the cost side of the canonicalize-before-signing choice in Stage 5."
   },
   {
     "label": "SHA-256 function specification",
