@@ -9,7 +9,7 @@ const program = (path: string): string =>
 
 const LAB = {
   kind: 'Build',
-  level: 'Beginner',
+  level: 'Intermediate',
   kit: 'signed-bytes-python-kit.zip',
   reading: '#further-reading',
   readingItems: 4,

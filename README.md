@@ -20,14 +20,14 @@ Everything cryptographic is real and runs in the browser; keys are generated per
 6. **Stage 4: number spellings** — `1`, `1.0`, `1e0`, `1.0000000000000001` (plus your own): the four supplied spellings are distinct byte strings for the same binary64 value, and only the original spelling `1` survives the default byte round trip. Custom rows have their own parsed value and verdict. Expert notes cover what JCS numbers do and don't preserve.
 7. **Stage 5: the signature boundary** — a drawn receive pipeline (wire bytes → parse → NFC normalize → JCS serialize) with a draggable slider that moves the signature tap between its four stages. Flip on in-transit re-encodings and watch the real verifier's tolerance grow monotonically as the boundary moves — then read the full 4×4 tolerance matrix, every cell of which is a live sign/verify run. What the signature no longer notices is attacker-writable without detection; what it still notices breaks for every honest middlebox too.
 8. **The tally** — a scoreboard computed by actually re-running every stage with JCS on: it fixes key order and number form; it does not fix Unicode composition; it refuses duplicate keys instead of canonicalizing them.
-9. **Challenge: build the documents in Python** — two exercises at beginner level, described [below](#challenge-build-the-documents-in-python).
+9. **Challenge: build the documents in Python** — two exercises at intermediate level, described [below](#challenge-build-the-documents-in-python).
 
 The **JCS toggle** applies RFC 8785 before signing and verifying in the sandbox and Stages 1–4. The Stage 5 slider chooses its boundary independently. The tally runs both settings for the supplied Stages 1–4 examples.
 
 ## Challenge: Build the Documents in Python
 
 The [Challenge panel](https://systemslibrarian.github.io/crypto-lab-signed-bytes/#challenge) lets
-students write and run Python in the page. It has two exercises, both at beginner level.
+students write and run Python in the page. It has two exercises, both at intermediate level.
 
 | Exercise | What the program receives | What it must return |
 | --- | --- | --- |

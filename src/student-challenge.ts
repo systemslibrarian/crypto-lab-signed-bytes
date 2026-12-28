@@ -100,7 +100,7 @@ export function mountSignedBytesChallenge(panel: HTMLElement): StudentWorkspace 
   return mountStudentWorkspace(panel, {
     exercises: [sameMeaning, twoMeanings],
     kind: 'Build',
-    level: 'Beginner',
+    level: 'Intermediate',
     heading: 'Challenge',
     kicker: 'STUDENT-WRITTEN PYTHON',
     goal: 'Build JSON documents that show the gap between the bytes that were signed and the meaning that a program reads.',
