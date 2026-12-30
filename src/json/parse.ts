@@ -8,8 +8,8 @@
  * meanings from the same signed bytes — is the centerpiece of Stage 3.
  *
  * Policies:
- *   'first'  — keep the first occurrence (e.g. historical Go behavior of some
- *              validators, several C parsers)
+ *   'first'  — keep the first occurrence (what a lookup-style parser that
+ *              stops at the first matching key returns)
  *   'last'   — keep the last occurrence (ECMAScript JSON.parse, Python json)
  *   'reject' — fail closed (I-JSON, RFC 7493 §2.3)
  */
